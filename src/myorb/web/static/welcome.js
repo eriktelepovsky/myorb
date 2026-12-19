@@ -338,18 +338,24 @@
       slot.innerHTML = html;
       htmx.process(slot);
       arrange();
+      markSteps();
     }).catch(() => {});
   }
 
-  // The title's ‹ › while there is no email that way, and which of the listed emails it is.
+  // Which of the listed emails each one in the strip is, and its title's ‹ › while there is no
+  // email that way. The neighbours have theirs before they are swiped to, so the title of the
+  // one shown never changes under it.
   function markSteps() {
     const rows = viewRows();
     const at = rows.indexOf(viewing);
-    document.querySelectorAll("#page-view [data-view-count]").forEach((count) => {
-      count.textContent = at < 0 ? "" : `${at + 1} / ${rows.length}`;
-    });
-    document.querySelectorAll("#page-view [data-view-step]").forEach((button) => {
-      button.disabled = !rows[at + Number(button.dataset.viewStep)];
+    strip.forEach((slot, i) => {
+      const here = at < 0 ? -1 : at + i - 1;
+      slot.querySelectorAll("[data-view-count]").forEach((count) => {
+        count.textContent = rows[here] ? `${here + 1} / ${rows.length}` : "";
+      });
+      slot.querySelectorAll("[data-view-step]").forEach((button) => {
+        button.disabled = !rows[here + Number(button.dataset.viewStep)];
+      });
     });
   }
 
