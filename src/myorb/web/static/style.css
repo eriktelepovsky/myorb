@@ -88,6 +88,12 @@
   box-sizing: border-box;
 }
 
+/* iOS Safari enlarges the text of anything wider than the screen; the sizes here are meant. */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
 body {
   margin: 0;
   font-family: var(--font-sans);
@@ -2911,6 +2917,12 @@ form.htmx-request .btn[type="submit"]::before {
   .email-head {
     flex-direction: column;
     padding: 12px 14px;
+  }
+
+  /* As wide as the head, not as its text: a long To line kept to one line would push it wider
+     than the screen, and iOS Safari enlarges the text of a block that wide. */
+  .email-head > :first-child {
+    align-self: stretch;
   }
 
   .email-when {
