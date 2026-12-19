@@ -861,7 +861,7 @@ wheels = [
 
 [[package]]
 name = "myorb"
-version = "0.94.1"
+version = "0.94.2"
 source = { editable = "." }
 dependencies = [
     { name = "aiosqlite" },

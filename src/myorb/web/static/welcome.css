@@ -3964,6 +3964,32 @@ body.driver-active .driver-overlay {
   align-items: center;
 }
 
+/* The count (2 / 35) is filled in only once the email has opened. Beside the subject it would
+   narrow it then, and a long subject would wrap again a moment later. So the count, the arrows
+   and the × share the first row with the label, and the subject has the full width below. */
+.email-title:has(> .email-nav) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: var(--s-4);
+  align-items: center;
+}
+
+.email-title:has(> .email-nav) > div {
+  display: contents;
+}
+
+.email-title:has(> .email-nav) .label {
+  grid-area: 1 / 1;
+}
+
+.email-title:has(> .email-nav) > .email-nav {
+  grid-area: 1 / 2;
+}
+
+.email-title:has(> .email-nav) .email-subject {
+  grid-area: 2 / 1 / 3 / -1;
+}
+
 .email-count {
   padding-right: 4px;
   color: var(--text-2);
